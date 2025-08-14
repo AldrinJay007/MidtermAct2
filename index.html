@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I'm Back!</title>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        animation: rainbowText 5s linear infinite;
+        background: linear-gradient(-45deg, red, orange, yellow, green, blue, indigo, violet);
+        background-size: 400% 400%;
+        animation: rainbowBG 10s ease infinite, rainbowText 5s linear infinite;
+        color: white;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+    }
+
+    /* Button styling */
+    #change-bg {
+        margin-top: auto;
+        margin-bottom: 20px;
+        padding: 10px 15px;
+        background: rgba(0,0,0,0.5);
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+    .profile-pic {
+        width: 150px;
+        height: auto;
+        border-radius: 50%;
+        margin: 10px auto;
+        border: 2px solid white;
+    }
+
+    h2 {
+        font-family: Georgia, serif;
+        margin-top: 20px;
+    }
+
+    p {
+        max-width: 800px;
+        margin: 0 auto 10px;
+    }
+
+    /* Rainbow text animation */
+    @keyframes rainbowText {
+        0% { color: red; }
+        16% { color: orange; }
+        33% { color: yellow; }
+        50% { color: green; }
+        66% { color: blue; }
+        83% { color: indigo; }
+        100% { color: violet; }
+    }
+
+    /* Rainbow background animation */
+    @keyframes rainbowBG {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+</style>
+</head>
+<body>
+
+<h1 id="main-title">Nothing At All!</h1>
+<p class="intro">Hi! My name is Aldrin Jay.</p>
+
+<img src="download.jfif" alt="Aldrin Jay" class="profile-pic">
+
+<h2>Class Expectations</h2>
+<p>Always be respectful and considerate towards classmates and the teacher.</p>
+<p>Participate actively in class discussions and activities.</p>
+<p>Submit assignments and projects on time with quality work.</p>
+
+<h2>Subject Expectations</h2>
+<p>Be prepared by reading and understanding the lesson before class.</p>
+<p>Ask questions whenever you need clarification.</p>
+<p>Strive for continuous improvement in skills and knowledge.</p>
+
+<h2>Future PHP Projects</h2>
+<p>Develop a fully functional hospital management system.</p>
+<p>Create a student performance tracking and reporting system.</p>
+<p>Build a responsive e-commerce website with payment integration.</p>
+
+<!-- Button at the bottom -->
+<button id="change-bg">Change Background</button>
+
+<script>
+    const btn = document.getElementById("change-bg");
+    let bgStyles = [
+        "linear-gradient(-45deg, red, orange, yellow, green, blue, indigo, violet)",
+        "linear-gradient(-45deg, pink, purple, cyan, lime)",
+        "linear-gradient(-45deg, gold, orange, crimson, violet)"
+    ];
+    let index = 0;
+
+    btn.addEventListener("click", () => {
+        index = (index + 1) % bgStyles.length;
+        document.body.style.background = bgStyles[index];
+        document.body.style.backgroundSize = "400% 400%";
+        document.body.style.animation = "rainbowBG 10s ease infinite, rainbowText 5s linear infinite";
+    });
+</script>
+
+</body>
+</html>
